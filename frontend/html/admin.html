@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Burger - Admin</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/admin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="/js/auth.js" defer></script>
+    <script src="/js/admin.js" defer></script>
+</head>
+
+<body class="admin-body">
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h2>Burger Place</h2>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="/" class="nav-item">
+                <span class="icon">🏠</span> Início
+            </a>
+            <a href="#" class="nav-item">
+                <span class="icon">📦</span> Pedidos
+            </a>
+            <a href="/admin" class="nav-item active">
+                <span class="icon">🍔</span> Produtos
+            </a>
+            <a href="#" class="nav-item">
+                <span class="icon">👥</span> Clientes
+            </a>
+            <a href="#" class="nav-item">
+                <span class="icon">📊</span> Relatórios
+            </a>
+            <a href="#" class="nav-item">
+                <span class="icon">⚙️</span> Configurações
+            </a>
+        </nav>
+    </aside>
+
+    <main class="admin-main">
+        <header class="admin-top-header">
+            <div class="header-content">
+                <h1>Catálogo de Produtos</h1>
+                <button class="btn-primary" onclick="Admin.showAddForm()">+ Adicionar Produto</button>
+            </div>
+            
+            <div class="search-and-filter">
+                <div class="search-bar">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="admin-search" placeholder="Pesquisar produto..." oninput="Admin.handleSearch(this.value)">
+                </div>
+                <div class="category-tabs" id="admin-tabs">
+                    <button class="tab-btn active" onclick="Admin.filterByCategory('all', this)">Todos</button>
+                    <button class="tab-btn" onclick="Admin.filterByCategory('burgers', this)">Hambúrgueres</button>
+                    <button class="tab-btn" onclick="Admin.filterByCategory('acompanhamentos', this)">Acompanhamentos</button>
+                    <button class="tab-btn" onclick="Admin.filterByCategory('bebidas', this)">Bebidas</button>
+                </div>
+            </div>
+        </header>
+
+        <section class="catalog-section">
+            <div class="table-container">
+                <table class="products-table-v2">
+                    <thead>
+                        <tr>
+                            <th>Produto</th>
+                            <th>Categoria</th>
+                            <th>Preço</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="products-tbody">
+                        <!-- Dynamic content -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Form Modal Overlay -->
+        <div id="form-overlay" class="modal-overlay">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="form-title">Adicionar Produto</h2>
+                    <span class="close-modal" onclick="Admin.hideForm()">&times;</span>
+                </div>
+                <form id="product-form" class="admin-form">
+                    <input type="hidden" id="product-id">
+                    
+                    <div class="form-group">
+                        <label>Nome do Produto</label>
+                        <input type="text" id="p-name" class="input-field" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Descrição</label>
+                        <textarea id="p-desc" class="input-field" rows="3"></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Preço</label>
+                            <input type="number" id="p-price" step="0.01" class="input-field" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Categoria</label>
+                            <select id="p-category" class="input-field">
+                                <option value="burgers">Hambúrgueres</option>
+                                <option value="acompanhamentos">Acompanhamentos</option>
+                                <option value="bebidas">Bebidas</option>
+                                <option value="sobremesas">Sobremesas</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Status</label>
+                            <select id="p-status" class="input-field">
+                                <option value="Disponível">Disponível</option>
+                                <option value="Indisponível">Indisponível</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>URL da Imagem</label>
+                            <input type="url" id="p-image" class="input-field">
+                        </div>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn-secondary" onclick="Admin.hideForm()">Cancelar</button>
+                        <button type="submit" class="btn-primary">Salvar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>
